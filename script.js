@@ -314,8 +314,10 @@ async function handleContactSubmit(event) {
         // Reset form
         event.target.reset();
         
-    } ca        console.error("EmailJS Error:", error);
-        showNotification(`حدث خطأ أثناء إرسال الطلب: ${error.text || error.message}. يرجى المحاولة مرة أخرى أو التواصل معنا مباشرة.`, "error");ally {
+    } catch (error) {
+        console.error("EmailJS Error:", error);
+        showNotification(`حدث خطأ أثناء إرسال الطلب: ${error.text || error.message}. يرجى المحاولة مرة أخرى أو التواصل معنا مباشرة.`, "error");
+    } finally {
         // Restore button state
         submitBtn.innerHTML = originalText;
         submitBtn.disabled = false;
